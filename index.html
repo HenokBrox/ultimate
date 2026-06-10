@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henok Birhanu</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- ====== PRELOADER ====== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-counter" id="preloaderCount">0</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+    <div class="preloader-text">Loading experience</div>
+  </div>
+
+  <!-- ====== CUSTOM CURSOR ====== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ====== SCROLL PROGRESS BAR ====== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo"><svg class="nav-logo-icon" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="navLogoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f5a0"/>
+            <stop offset="50%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#00d4ff"/>
+          </linearGradient>
+          <linearGradient id="navLogoGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00f5a0"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+          <filter id="navLogoGlow">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#navLogoGlow)">
+          <path d="M70 30 C60 28, 52 35, 55 50 L55 85 C55 85, 30 95, 30 120 C30 148, 55 155, 70 140 C80 130, 72 115, 60 110 L55 108"
+                stroke="url(#navLogoGrad1)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M130 30 C140 28, 148 35, 145 50 L145 85 C145 85, 170 95, 170 120 C170 148, 145 155, 130 140 C120 130, 128 115, 140 110 L145 108"
+                stroke="url(#navLogoGrad1)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="100" cy="95" rx="72" ry="22" stroke="url(#navLogoGrad2)" stroke-width="5" fill="none"/>
+        </g>
+        <circle cx="55" cy="95" r="3" fill="#00f5a0"/>
+        <circle cx="145" cy="95" r="3" fill="#00f5a0"/>
+      </svg> Henok Birhanu</a>
+    <ul class="nav-links">
+      <li><a href="#hero" data-nav="hero">Home</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#skills" data-nav="skills">Skills</a></li>
+      <li><a href="#ourWork" data-nav="ourWork">Works</a></li>
+      <li><a href="#services" data-nav="services">Services</a></li>
+      <li><a href="portfolio.html" style="color:#7c3aed;font-weight:600;">Portfolio</a>
+          <a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta-btn magnetic-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's Talk</button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ====== MOBILE MENU ====== -->
+  <div class="nav-mobile-menu" id="navMobileMenu">
+    <a href="#hero" data-nav="hero">Home</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#skills" data-nav="skills">Skills</a>
+    <a href="#ourWork" data-nav="ourWork">Works</a>
+    <a href="#services" data-nav="services">Services</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </div>
+
+  <!-- ====== FLOATING GRADIENT BLOBS ====== -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- ====== BACK TO TOP ====== -->
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <!-- 3D HERO CAR — Red concept car with smooth rotation + zoom animation -->
+    <div class="hero-car-container hero-anim hero-anim-delay-2">
+      <div class="hero-car-glow"></div>
+      <model-viewer
+        id="heroCarModel"
+        src="assets/3d-objects/concept-car.glb"
+        alt="Concept Car — 3D Hero Model"
+        auto-rotate
+        rotation-per-second="8deg"
+        camera-controls
+        camera-orbit="45deg 65deg auto"
+        min-camera-orbit="auto auto auto"
+        max-camera-orbit="auto auto auto"
+        field-of-view="35deg"
+        shadow-intensity="2"
+        shadow-softness="0.9"
+        environment-image="neutral"
+        exposure="1.4"
+        tone-mapping="commerce"
+        style="width:100%;height:100%;background:transparent;"
+        interaction-prompt="none"
+        loading="eager"
+      ></model-viewer>
+    </div>
+    
+
+
+
+    
+    <!-- ====== HERO ORBIT — Primary Visual ====== -->
+    <div class="hero-orbit-wrapper hero-anim hero-anim-delay-1" id="heroOrbit">
+      <div class="hero-orbit-particle"></div>
+      <div class="hero-orbit-particle"></div>
+      <div class="hero-orbit-particle"></div>
+      <div class="hero-orbit-particle"></div>
+
+      <div class="hero-orbit-core"></div>
+
+      <div class="hero-orbit-ring-2"></div>
+      <div class="hero-orbit-ring-3"></div>
+      <div class="hero-orbit-ring-vertical"></div>
+
+      <div class="hero-orbit-ring" id="heroOrbitRing">
+        <div class="hero-orbit-item" data-skill="3D" title="Click to see 3D Work">3D</div>
+        <div class="hero-orbit-item" data-skill="Web3" title="Click to see Web3 Work">Web3</div>
+        <div class="hero-orbit-item" data-skill="UX" title="Click to see UX Work">UX</div>
+        <div class="hero-orbit-item" data-skill="Game" title="Click to see Game Work">Game</div>
+        <div class="hero-orbit-item" data-skill="AI" title="Click to see AI Work">AI</div>
+      </div>
+    </div>
+    <!-- ====== HERO SKILL 3D POPUP — FULL SCREEN ====== -->
+    <div class="hero-skill-popup" id="heroSkillPopup">
+      <!-- Full-screen model viewer -->
+      <model-viewer
+        id="heroSkillModelViewer"
+        auto-rotate
+        rotation-per-second="12deg"
+        camera-controls
+        shadow-intensity="2"
+        shadow-softness="0.9"
+        environment-image="neutral"
+        exposure="1.4"
+        tone-mapping="commerce"
+        style="width:100%;height:100%;background:transparent;--poster-color:transparent;"
+        interaction-prompt="auto"
+        loading="eager"
+        reveal="auto"
+      ></model-viewer>
+
+      <!-- Ambient glow layers -->
+      <div class="hero-skill-popup-glow hero-skill-popup-glow--bottom"></div>
+      <div class="hero-skill-popup-glow hero-skill-popup-glow--top"></div>
+
+      <!-- Floating HUD — top-left -->
+      <div class="hero-skill-popup-hud">
+        <span class="hero-skill-popup-tag" id="heroSkillPopupTag">3D</span>
+        <span class="hero-skill-popup-title" id="heroSkillPopupTitle">3D Design</span>
+        <p class="hero-skill-popup-desc" id="heroSkillPopupDesc"></p>
+      </div>
+
+      <!-- Hint pill — bottom center -->
+      <div class="hero-skill-popup-hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
+
+      <!-- Close button — top-right -->
+      <button class="hero-skill-popup-close" id="heroSkillPopupClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><line x1="2" y1="2" x2="16" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="2" x2="2" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+       
+
+
+  <!-- ====== ABOUT ====== -->
+  <section class="about" id="about">
+    <div class="about-label anim-fade-up">About</div>
+
+    <div class="about-layout">
+      <!-- Left Skill Toolbar -->
+      <div class="about-toolbar about-toolbar-left anim-fade-up delay-2">
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h20"/><path d="M12 2c2.76 2.67 4.33 6.21 4.33 10S14.76 19.33 12 22c-2.76-2.67-4.33-6.21-4.33-10S9.24 4.67 12 2z"/></svg>
+          </div>
+          <span class="toolbar-label">NURBS</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/><circle cx="12" cy="10" r="2"/></svg>
+          </div>
+          <span class="toolbar-label">Digital Sculpting</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="8.5" x2="22" y2="8.5"/><line x1="2" y1="15.5" x2="22" y2="15.5"/></svg>
+          </div>
+          <span class="toolbar-label">Retopology</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M12 8v4"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M12 12l-5 4"/><path d="M12 12l5 4"/><path d="M7 18v2"/><path d="M17 18v2"/></svg>
+          </div>
+          <span class="toolbar-label">Rigging</span>
+        </div>
+      </div>
+
+      <!-- Center Content -->
+      <div class="about-center anim-fade-up delay-1">
+        <p class="about-text" id="aboutText">Henok Birhanu — 3D Designer & Digital Artist crafting immersive, high-end visuals that blend artistic vision with technical precision, transforming concepts into striking digital realities that push modern aesthetics forward.</p>
+        <div class="about-divider"></div>
+
+        <div class="about-stats anim-fade-up delay-4">
+          <div class="about-stat">
+            <span class="about-stat-num">30+</span>
+            <span class="about-stat-label">Projects</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">4+</span>
+            <span class="about-stat-label">Years</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">100%</span>
+            <span class="about-stat-label">Passion</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Skill Toolbar -->
+      <div class="about-toolbar about-toolbar-right anim-fade-up delay-3">
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <span class="toolbar-label">Modeling</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <span class="toolbar-label">Texturing</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <span class="toolbar-label">Look Dev</span>
+        </div>
+        <div class="toolbar-item">
+          <div class="toolbar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="M2 7h20"/><path d="M2 17h20"/><path d="M7 2v20"/><path d="M17 2v20"/></svg>
+          </div>
+          <span class="toolbar-label">UV Unwrap</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ====== CTA ====== -->
+  <section class="cta-section" id="cta">
+    <h2 class="cta-title anim-clip-reveal">See it in action</h2>
+    <button class="demo-btn magnetic-btn anim-fade-up delay-2" id="demoBtn">
+      <span class="play-icon"></span>
+      View demo
+    </button>
+
+    <!-- 3D Showcase: Object Card + Center + Object Card -->
+    <div class="cta-devices-row anim-fade-up delay-4">
+
+      <!-- LEFT — 3D ASTRONAUT CARD -->
+      <div class="cta-obj-card cta-obj-left" id="pcLeft" onclick="openPcModel('left')">
+        <div class="cta-obj-glow cta-obj-glow--cyan"></div>
+        <model-viewer
+          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+          alt="Astronaut 3D Model"
+          auto-rotate rotation-per-second="14deg"
+          camera-orbit="0deg 80deg 2m"
+          camera-controls interaction-prompt="none"
+          shadow-intensity="0.8" environment-image="neutral" exposure="1.1"
+          style="width:100%;height:100%;background:transparent;"
+          loading="lazy"
+        ></model-viewer>
+        <div class="cta-obj-info">
+          <span class="cta-obj-tag">Character · Sci-Fi</span>
+          <div class="cta-obj-name">Astronaut</div>
+          <div class="cta-obj-hint">⬡ &nbsp; DRAG TO EXPLORE</div>
+        </div>
+      </div>
+
+      <!-- CENTER — ROBOT MODEL -->
+      <div class="showcase-3d cta-phone-wrapper" data-parallax-3d style="height:380px;display:flex;align-items:center;justify-content:center;">
+        <model-viewer
+          src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+          alt="Robot 3D Model"
+          auto-rotate rotation-per-second="15deg"
+          camera-orbit="0deg 85deg 2m"
+          camera-controls interaction-prompt="none"
+          shadow-intensity="1" environment-image="neutral" exposure="1.1"
+          style="width:260px;height:380px;background:transparent;"
+          loading="lazy"
+        ></model-viewer>
+      </div>
+
+      <!-- RIGHT — 3D HELMET CARD -->
+      <div class="cta-obj-card cta-obj-right" id="pcRight" onclick="openPcModel('right')">
+        <div class="cta-obj-glow cta-obj-glow--purple"></div>
+        <model-viewer
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+          alt="Damaged Helmet 3D Model"
+          auto-rotate rotation-per-second="12deg"
+          camera-orbit="25deg 78deg 2m"
+          camera-controls interaction-prompt="none"
+          shadow-intensity="1" environment-image="neutral" exposure="1.3"
+          style="width:100%;height:100%;background:transparent;"
+          loading="lazy"
+        ></model-viewer>
+        <div class="cta-obj-info">
+          <span class="cta-obj-tag" style="color:var(--purple);border-color:rgba(160,80,255,0.3)">Armor · Sci-Fi</span>
+          <div class="cta-obj-name">Damaged Helmet</div>
+          <div class="cta-obj-hint" style="color:rgba(160,80,255,0.6)">⬡ &nbsp; DRAG TO EXPLORE</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 3D PC MODEL POPUP ===== -->
+  <div class="pc-model-overlay" id="pcModelOverlay" onclick="closePcModel(event)">
+    <div class="pc-model-popup" id="pcModelPopup">
+      <div class="pc-model-close" onclick="closePcModel()">✕</div>
+      <model-viewer
+        id="pcModelViewer"
+        src="assets/3d-objects/cta-left-model.glb"
+        alt="3D Model"
+        auto-rotate
+        rotation-per-second="20deg"
+        camera-controls
+        shadow-intensity="1.2"
+        shadow-softness="0.8"
+        environment-image="neutral"
+        exposure="1.3"
+        interaction-prompt="auto"
+        style="width:100%;height:100%;background:transparent;"
+      ></model-viewer>
+      <div class="pc-model-label" id="pcModelLabel">DRAG · ROTATE · ZOOM</div>
+    </div>
+  </div>
+
+  <script>
+    function openPcModel(side) {
+      var overlay  = document.getElementById('pcModelOverlay');
+      var popup    = document.getElementById('pcModelPopup');
+      var viewer   = document.getElementById('pcModelViewer');
+      var label    = document.getElementById('pcModelLabel');
+      if (side === 'left') {
+        viewer.setAttribute('src', 'https://modelviewer.dev/shared-assets/models/Astronaut.glb');
+        popup.className = 'pc-model-popup cyan-glow';
+        label.style.color = '#00c8ff';
+        label.textContent = 'ASTRONAUT · DRAG · ROTATE · ZOOM';
+      } else {
+        viewer.setAttribute('src', 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb');
+        popup.className = 'pc-model-popup purple-glow';
+        label.style.color = '#d966ff';
+        label.textContent = 'DAMAGED HELMET · DRAG · ROTATE · ZOOM';
+      }
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePcModel(e) {
+      if (e && e.target !== document.getElementById('pcModelOverlay') && !e.target.classList.contains('pc-model-close')) return;
+      document.getElementById('pcModelOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePcModel({target: document.getElementById('pcModelOverlay')});
+    });
+  </script>
+
+  <!-- ====== SKILLS ====== -->
+  <section class="skills-section" id="skills">
+    <div class="skills-cloud">
+      <span class="skill-word anim-scale-in delay-3">NURBS</span>
+      <span class="skill-word anim-scale-in delay-5">Digital Sculpting</span>
+      <span class="skill-word anim-scale-in delay-7">Retopology</span>
+      <span class="skill-word anim-scale-in delay-9">UV Unwrapping</span>
+      <span class="skill-word anim-scale-in delay-11">Polygon Modeling</span>
+      <span class="skill-word anim-scale-in delay-11">Compositing</span>
+      <span class="skill-word anim-scale-in delay-11">LookDev</span>
+      <span class="skill-word anim-scale-in delay-11">Rigging</span>
+    </div>
+
+    <p class="skills-tagline anim-blur-in delay-6" id="skillsTagline">
+      You don't need a <span>cheat code</span> — just the right team to level up your digital presence.
+    </p>
+  </section>
+
+  <!-- ====== 3D SHOWCASE CAROUSEL ====== -->
+  <!--
+    ┌─────────────────────────────────────────────────────┐
+    │  3D SHOWCASE MODELS — swap these GLB files anytime  │
+    │  Location: assets/3d-objects/                       │
+    │                                                     │
+    │  showcase-01-car.glb       → slot 1 (default)       │
+    │  showcase-02-robot.glb     → slot 2                 │
+    │  showcase-03-helmet.glb    → slot 3                 │
+    │  showcase-04-crystal.glb   → slot 4                 │
+    │  showcase-05-planet.glb    → slot 5                 │
+    │                                                     │
+    │  To add more: copy the pattern below and increment  │
+    └─────────────────────────────────────────────────────┘
+  -->
+  <section class="showcase3d-section" id="showcase3d">
+    <div class="showcase3d-track-wrap">
+      <button class="showcase3d-arrow showcase3d-prev" id="sc3dPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="showcase3d-track" id="sc3dTrack">
+
+        <!-- ── SLIDE 1 ── change src to swap model ── -->
+        <div class="showcase3d-slide" data-index="0">
+          <div class="showcase3d-card">
+            <model-viewer
+              src="assets/3d-objects/showcase-01-car.glb"
+              alt="Showcase Model 1"
+              auto-rotate rotation-per-second="20deg"
+              camera-controls interaction-prompt="none"
+              shadow-intensity="1.2" shadow-softness="0.7"
+              environment-image="neutral" exposure="1.3"
+              style="width:100%;height:100%;background:transparent;"
+              loading="lazy"
+            ></model-viewer>
+            <div class="showcase3d-label">Model 01 — Car</div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 2 ── -->
+        <div class="showcase3d-slide" data-index="1">
+          <div class="showcase3d-card">
+            <model-viewer
+              src="assets/3d-objects/showcase-02-robot.glb"
+              alt="Showcase Model 2"
+              auto-rotate rotation-per-second="20deg"
+              camera-controls interaction-prompt="none"
+              shadow-intensity="1.2" shadow-softness="0.7"
+              environment-image="neutral" exposure="1.3"
+              style="width:100%;height:100%;background:transparent;"
+              loading="lazy"
+            ></model-viewer>
+            <div class="showcase3d-label">Model 02 — Robot</div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 3 ── -->
+        <div class="showcase3d-slide" data-index="2">
+          <div class="showcase3d-card">
+            <model-viewer
+              src="assets/3d-objects/showcase-03-helmet.glb"
+              alt="Showcase Model 3"
+              auto-rotate rotation-per-second="20deg"
+              camera-controls interaction-prompt="none"
+              shadow-intensity="1.2" shadow-softness="0.7"
+              environment-image="neutral" exposure="1.3"
+              style="width:100%;height:100%;background:transparent;"
+              loading="lazy"
+            ></model-viewer>
+            <div class="showcase3d-label">Model 03 — Helmet</div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 4 ── -->
+        <div class="showcase3d-slide" data-index="3">
+          <div class="showcase3d-card">
+            <model-viewer
+              src="assets/3d-objects/showcase-04-crystal.glb"
+              alt="Showcase Model 4"
+              auto-rotate rotation-per-second="20deg"
+              camera-controls interaction-prompt="none"
+              shadow-intensity="1.2" shadow-softness="0.7"
+              environment-image="neutral" exposure="1.3"
+              style="width:100%;height:100%;background:transparent;"
+              loading="lazy"
+            ></model-viewer>
+            <div class="showcase3d-label">Model 04 — Crystal</div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 5 ── -->
+        <div class="showcase3d-slide" data-index="4">
+          <div class="showcase3d-card">
+            <model-viewer
+              src="assets/3d-objects/showcase-05-planet.glb"
+              alt="Showcase Model 5"
+              auto-rotate rotation-per-second="20deg"
+              camera-controls interaction-prompt="none"
+              shadow-intensity="1.2" shadow-softness="0.7"
+              environment-image="neutral" exposure="1.3"
+              style="width:100%;height:100%;background:transparent;"
+              loading="lazy"
+            ></model-viewer>
+            <div class="showcase3d-label">Model 05 — Planet</div>
+          </div>
+        </div>
+
+      </div><!-- /track -->
+
+      <button class="showcase3d-arrow showcase3d-next" id="sc3dNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Dot indicators -->
+    <div class="showcase3d-dots" id="sc3dDots">
+      <span class="sc3d-dot active" data-dot="0"></span>
+      <span class="sc3d-dot" data-dot="1"></span>
+      <span class="sc3d-dot" data-dot="2"></span>
+      <span class="sc3d-dot" data-dot="3"></span>
+      <span class="sc3d-dot" data-dot="4"></span>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var current = 0;
+    var total   = 5;
+    var animating = false;
+
+    var track  = document.getElementById('sc3dTrack');
+    var dots   = document.querySelectorAll('.sc3d-dot');
+    var slides = document.querySelectorAll('.showcase3d-slide');
+
+    function goTo(next, dir) {
+      if (animating || next === current) return;
+      animating = true;
+
+      var outSlide = slides[current];
+      var inSlide  = slides[next];
+
+      // Position incoming slide off-screen
+      inSlide.style.transform  = dir === 1 ? 'translateX(100%) scale(0.9)' : 'translateX(-100%) scale(0.9)';
+      inSlide.style.opacity    = '0';
+      inSlide.style.display    = 'flex';
+      inSlide.style.zIndex     = '2';
+      outSlide.style.zIndex    = '1';
+
+      requestAnimationFrame(function() {
+        inSlide.style.transition  = 'transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease';
+        outSlide.style.transition = 'transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease';
+
+        inSlide.style.transform  = 'translateX(0) scale(1)';
+        inSlide.style.opacity    = '1';
+        outSlide.style.transform = dir === 1 ? 'translateX(-100%) scale(0.9)' : 'translateX(100%) scale(0.9)';
+        outSlide.style.opacity   = '0';
+
+        // Update dots
+        dots[current].classList.remove('active');
+        dots[next].classList.add('active');
+        current = next;
+
+        setTimeout(function() {
+          slides.forEach(function(s, i) {
+            if (i !== current) { s.style.display = 'none'; s.style.transition = ''; s.style.transform = ''; }
+          });
+          animating = false;
+        }, 560);
+      });
+    }
+
+    // Init: hide all except first
+    slides.forEach(function(s, i) { if (i !== 0) s.style.display = 'none'; });
+
+    document.getElementById('sc3dNext').addEventListener('click', function() {
+      goTo((current + 1) % total, 1);
+    });
+    document.getElementById('sc3dPrev').addEventListener('click', function() {
+      goTo((current - 1 + total) % total, -1);
+    });
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        var idx = parseInt(dot.getAttribute('data-dot'));
+        goTo(idx, idx > current ? 1 : -1);
+      });
+    });
+  })();
+  </script>
+
+  <!-- ====== OUR WORK ====== -->
+  <section class="our-work" id="ourWork">
+    <div class="works-gap-label anim-fade-up">Works</div>
+    <h2 class="work-title anim-clip-reveal">Selected work</h2>
+    <p class="work-subtitle anim-blur-in delay-2">Award-winning creative projects</p>
+
+    <div class="awards-row" id="awardsRow">
+      <div class="award-card red anim-rotate-in delay-3">
+        <div class="award-icon">A</div>
+        <div class="award-name">Awwwards</div>
+        <div class="award-type">Site of the Day</div>
+      </div>
+      <div class="award-card purple anim-rotate-in delay-5">
+        <div class="award-icon">A</div>
+        <div class="award-name">Awwwards</div>
+        <div class="award-type">Developer Award</div>
+      </div>
+      <div class="award-card red anim-rotate-in delay-7">
+        <div class="award-icon">A</div>
+        <div class="award-name">Awwwards</div>
+        <div class="award-type">Honorable Mention</div>
+      </div>
+    </div>
+
+    <!-- 3D Showcase: Rotating Carousel -->
+    <div class="showcase-3d work-carousel-wrapper anim-fade-up delay-9">
+      <div class="work-carousel">
+        <div class="carousel-card"><div class="carousel-card-icon">🔺</div><div class="carousel-card-name">Avalanche</div><div class="carousel-card-cat">Gaming · Blockchain</div></div>
+        <div class="carousel-card"><div class="carousel-card-icon">⚔️</div><div class="carousel-card-name">Guild of Guardians</div><div class="carousel-card-cat">Web3 · RPG</div></div>
+        <div class="carousel-card"><div class="carousel-card-icon">💥</div><div class="carousel-card-name">Shrapnel</div><div class="carousel-card-cat">FPS · Web3</div></div>
+        <div class="carousel-card"><div class="carousel-card-icon">☢️</div><div class="carousel-card-name">Radon Network</div><div class="carousel-card-cat">DeFi · Oracle</div></div>
+        <div class="carousel-card"><div class="carousel-card-icon">🌐</div><div class="carousel-card-name">Immutable</div><div class="carousel-card-cat">NFT · L2</div></div>
+        <div class="carousel-card"><div class="carousel-card-icon">💎</div><div class="carousel-card-name">Polygon</div><div class="carousel-card-cat">Scaling · Web3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PORTFOLIO ====== -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-grid" id="portfolioGrid">
+      <div class="project-card tilt-card anim-fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+        <div class="project-thumb"><span class="thumb-text">Avalanche</span></div>
+        <div class="project-info">
+          <div class="project-tags"><span class="tag">Gaming</span><span class="tag">Blockchain</span></div>
+          <h3 class="project-name">Gaming on Avalanche</h3>
+          <p class="project-desc">A dedicated gaming portal for the Avalanche blockchain ecosystem.</p>
+          <a href="#" class="project-link">View project <span class="arrow">→</span></a>
+        </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="flip-back-title">Avalanche</div>
+            <div class="flip-back-detail">Full-stack Web3 project with immersive design and blockchain integration.</div>
+            <div class="flip-back-tech"><span>React</span><span>Solidity</span><span>Node.js</span></div>
+            <div class="flip-back-year">2024</div>
+            <a href="#" class="flip-back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card tilt-card anim-fade-up delay-2">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+        <div class="project-thumb"><span class="thumb-text">GoG</span></div>
+        <div class="project-info">
+          <div class="project-tags"><span class="tag">Web3</span><span class="tag">Gaming</span></div>
+          <h3 class="project-name">Guild of Guardians</h3>
+          <p class="project-desc">Mobile RPG where players earn rewards through strategic gameplay and NFT heroes.</p>
+          <a href="#" class="project-link">View project <span class="arrow">→</span></a>
+        </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="flip-back-title">Guild of Guardians</div>
+            <div class="flip-back-detail">Full-stack Web3 project with immersive design and blockchain integration.</div>
+            <div class="flip-back-tech"><span>Unity</span><span>Immutable</span><span>React</span></div>
+            <div class="flip-back-year">2024</div>
+            <a href="#" class="flip-back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card tilt-card anim-fade-up delay-4">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+        <div class="project-thumb"><span class="thumb-text">Shrapnel</span></div>
+        <div class="project-info">
+          <div class="project-tags"><span class="tag">FPS</span><span class="tag">Web3</span></div>
+          <h3 class="project-name">Shrapnel</h3>
+          <p class="project-desc">AAA extraction shooter built on blockchain with moddable player-created content.</p>
+          <a href="#" class="project-link">View project <span class="arrow">→</span></a>
+        </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="flip-back-title">Shrapnel</div>
+            <div class="flip-back-detail">Full-stack Web3 project with immersive design and blockchain integration.</div>
+            <div class="flip-back-tech"><span>Unreal</span><span>Avalanche</span><span>Web3</span></div>
+            <div class="flip-back-year">2025</div>
+            <a href="#" class="flip-back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card tilt-card anim-fade-up delay-6">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+        <div class="project-thumb"><span class="thumb-text">Radon</span></div>
+        <div class="project-info">
+          <div class="project-tags"><span class="tag">DeFi</span><span class="tag">Network</span></div>
+          <h3 class="project-name">Radon Network</h3>
+          <p class="project-desc">Decentralized oracle network delivering real-world data to smart contracts.</p>
+          <a href="#" class="project-link">View project <span class="arrow">→</span></a>
+        </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="flip-back-title">Radon Network</div>
+            <div class="flip-back-detail">Full-stack Web3 project with immersive design and blockchain integration.</div>
+            <div class="flip-back-tech"><span>Solidity</span><span>Chainlink</span><span>Vue.js</span></div>
+            <div class="flip-back-year">2025</div>
+            <a href="#" class="flip-back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 3D MODEL VIEWER OVERLAY ====== -->
+  <div class="model-viewer-overlay" id="modelViewerOverlay">
+    <div class="viewer-close" id="viewerClose">✕</div>
+    <div class="viewer-header" id="viewerHeader">
+      <h2 id="viewerTitle">Project <span>Name</span></h2>
+      <p id="viewerSubtitle">Interactive 3D Showcase</p>
+      <div class="viewer-tags" id="viewerTags"></div>
+    </div>
+    <div class="viewer-model-container" id="viewerModelContainer">
+      <!-- model-viewer or placeholder injected here -->
+    </div>
+    <div class="viewer-info-bar" id="viewerInfoBar">
+      <div class="viewer-info-item"><div class="label">Year</div><div class="value" id="viewerYear">2025</div></div>
+      <div class="viewer-info-item"><div class="label">Category</div><div class="value" id="viewerCategory">Web3</div></div>
+      <div class="viewer-info-item"><div class="label">Status</div><div class="value" id="viewerStatus">Completed</div></div>
+    </div>
+    <div class="viewer-nav">
+      <button id="viewerPrev">← Previous</button>
+      <button id="viewerNext">Next →</button>
+    </div>
+  </div>
+
+  <!-- ====== SOFTWARE LOGO GRID ====== -->
+  <!-- ====== TOOLS MARQUEE ====== -->
+  <section class="tools-section" id="horizSection">
+    <p class="tools-eyebrow">Tools I Work With</p>
+    <div class="tools-track-wrap">
+      <div class="tools-track">
+        <!-- Set 1 -->
+        <div class="tool-chip"><img src="assets/logos/blender.png" alt="Blender"><span>Blender</span></div>
+        <div class="tool-chip"><img src="assets/logos/cinema4d.png" alt="Cinema 4D"><span>Cinema 4D</span></div>
+        <div class="tool-chip"><img src="assets/logos/maya.png" alt="Autodesk Maya"><span>Autodesk Maya</span></div>
+        <div class="tool-chip"><img src="assets/logos/zbrush.png" alt="ZBrush"><span>ZBrush</span></div>
+        <div class="tool-chip"><img src="assets/logos/houdini.png" alt="Houdini"><span>Houdini</span></div>
+        <div class="tool-chip"><img src="assets/logos/revit.png" alt="Revit"><span>Revit</span></div>
+        <div class="tool-chip"><img src="assets/logos/sketchup.png" alt="SketchUp"><span>SketchUp</span></div>
+        <div class="tool-chip"><img src="assets/logos/3dsmax.png" alt="3ds Max"><span>3ds Max</span></div>
+        <div class="tool-chip"><img src="assets/logos/unity.png" alt="Unity"><span>Unity</span></div>
+        <div class="tool-chip"><img src="assets/logos/rhino.png" alt="Rhino"><span>Rhino</span></div>
+        <!-- Set 2 -->
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/blender.png" alt=""><span>Blender</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/cinema4d.png" alt=""><span>Cinema 4D</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/maya.png" alt=""><span>Autodesk Maya</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/zbrush.png" alt=""><span>ZBrush</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/houdini.png" alt=""><span>Houdini</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/revit.png" alt=""><span>Revit</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/sketchup.png" alt=""><span>SketchUp</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/3dsmax.png" alt=""><span>3ds Max</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/unity.png" alt=""><span>Unity</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/rhino.png" alt=""><span>Rhino</span></div>
+        <!-- Set 3 -->
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/blender.png" alt=""><span>Blender</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/cinema4d.png" alt=""><span>Cinema 4D</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/maya.png" alt=""><span>Autodesk Maya</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/zbrush.png" alt=""><span>ZBrush</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/houdini.png" alt=""><span>Houdini</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/revit.png" alt=""><span>Revit</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/sketchup.png" alt=""><span>SketchUp</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/3dsmax.png" alt=""><span>3ds Max</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/unity.png" alt=""><span>Unity</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/rhino.png" alt=""><span>Rhino</span></div>
+        <!-- Set 4 -->
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/blender.png" alt=""><span>Blender</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/cinema4d.png" alt=""><span>Cinema 4D</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/maya.png" alt=""><span>Autodesk Maya</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/zbrush.png" alt=""><span>ZBrush</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/houdini.png" alt=""><span>Houdini</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/revit.png" alt=""><span>Revit</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/sketchup.png" alt=""><span>SketchUp</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/3dsmax.png" alt=""><span>3ds Max</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/unity.png" alt=""><span>Unity</span></div>
+        <div class="tool-chip" aria-hidden="true"><img src="assets/logos/rhino.png" alt=""><span>Rhino</span></div>
+      </div>
+    </div>
+  </section>
+  <!-- ====== STATS ====== -->
+  <section class="stats-section">
+    <div class="stat-item anim-scale-rotate">
+      <div class="stat-ring-wrapper showcase-3d"><div class="stat-ring"><div class="stat-number" data-target="120">0</div></div></div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item anim-scale-rotate delay-2">
+      <div class="stat-ring-wrapper showcase-3d"><div class="stat-ring"><div class="stat-number" data-target="45">0</div></div></div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-item anim-scale-rotate delay-4">
+      <div class="stat-ring-wrapper showcase-3d"><div class="stat-ring"><div class="stat-number" data-target="8">0</div></div></div>
+      <div class="stat-label">Awards Won</div>
+    </div>
+    <div class="stat-item anim-scale-rotate delay-6">
+      <div class="stat-ring-wrapper showcase-3d"><div class="stat-ring"><div class="stat-number" data-target="15">0</div></div></div>
+      <div class="stat-label">Team Members</div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES (GLASSMORPHISM) ====== -->
+  <!-- ====== 3D WORKS SECTION ====== -->
+  <section class="w3d-section" id="services">
+    <div class="w3d-section-header">
+      <div class="w3d-label anim-fade-up">3D Works</div>
+      <h2 class="w3d-section-title anim-clip-reveal delay-2">Explore the craft</h2>
+      <p class="w3d-section-sub anim-blur-in delay-3">Click any discipline to open the full showcase</p>
+    </div>
+    <!-- Cards injected by works-showcase.js from works-config.js -->
+    <div class="w3d-grid" id="worksGrid"></div>
+  </section>
+
+  <!-- ====== 3D OBJECT GALLERY ====== -->
+  <section class="vehicle-showcase" id="vehicles">
+    <div class="vehicle-header">
+      <div class="vehicle-label anim-fade-up">3D Gallery</div>
+      <h2 class="vehicle-title anim-clip-reveal delay-2">3D model<br>showcase</h2>
+      <p class="vehicle-subtitle anim-blur-in delay-4">Interactive models — rotate, zoom & explore each piece</p>
+    </div>
+
+    <div class="obj-grid">
+
+      <!-- 1. Helicopter -->
+      <div class="obj-card featured anim-fade-up">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/srcejon/sdrangel-3d-models/main/helicopter.glb"
+          auto-rotate rotation-per-second="18deg"
+          camera-orbit="45deg 70deg 2.5m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.6" exposure="1.2"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🚁 Attack Helicopter</div>
+          <div class="obj-desc">Military-grade helicopter with detailed rotor assembly</div>
+          <div class="obj-tags"><span class="obj-tag">Vehicle</span><span class="obj-tag">Military</span></div>
+        </div>
+      </div>
+
+      <!-- 2. Concept Car -->
+      <div class="obj-card featured anim-fade-up delay-2">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
+          auto-rotate rotation-per-second="14deg"
+          camera-orbit="30deg 72deg 3m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.8" exposure="1.1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🏎️ Concept Car</div>
+          <div class="obj-desc">Futuristic automotive design with aerodynamic bodywork</div>
+          <div class="obj-tags"><span class="obj-tag">Vehicle</span><span class="obj-tag">Automotive</span></div>
+        </div>
+      </div>
+
+      <!-- 3. Toy Car -->
+      <div class="obj-card featured anim-fade-up delay-4">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"
+          auto-rotate rotation-per-second="20deg"
+          camera-orbit="40deg 75deg 0.15m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.6" exposure="1.3"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🏍️ Micro Racer</div>
+          <div class="obj-desc">Precision miniature vehicle with metallic paint finish</div>
+          <div class="obj-tags"><span class="obj-tag">Vehicle</span><span class="obj-tag">Miniature</span></div>
+        </div>
+      </div>
+
+      <!-- 4. Astronaut -->
+      <div class="obj-card anim-fade-up">
+        <model-viewer class="obj-viewer"
+          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+          auto-rotate rotation-per-second="12deg"
+          camera-orbit="0deg 80deg 2m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🧑‍🚀 Astronaut</div>
+          <div class="obj-desc">Fully rigged space explorer with EVA suit detail</div>
+          <div class="obj-tags"><span class="obj-tag">Character</span><span class="obj-tag">Sci-Fi</span></div>
+        </div>
+      </div>
+
+      <!-- 5. Horse -->
+      <div class="obj-card anim-fade-up delay-2">
+        <model-viewer class="obj-viewer"
+          src="https://modelviewer.dev/shared-assets/models/Horse.glb"
+          auto-rotate rotation-per-second="10deg"
+          camera-orbit="25deg 75deg 3m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.7" exposure="1.1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🐴 Stallion</div>
+          <div class="obj-desc">Animated galloping horse with realistic motion</div>
+          <div class="obj-tags"><span class="obj-tag">Animal</span><span class="obj-tag">Animated</span></div>
+        </div>
+      </div>
+
+      <!-- 6. Robot -->
+      <div class="obj-card anim-fade-up delay-4">
+        <model-viewer class="obj-viewer"
+          src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+          auto-rotate rotation-per-second="15deg"
+          camera-orbit="0deg 85deg 2m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🤖 Robot</div>
+          <div class="obj-desc">Expressive AI companion with gesture animations</div>
+          <div class="obj-tags"><span class="obj-tag">Character</span><span class="obj-tag">Tech</span></div>
+        </div>
+      </div>
+
+      <!-- 7. Duck -->
+      <div class="obj-card anim-fade-up">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Duck/glTF-Binary/Duck.glb"
+          auto-rotate rotation-per-second="22deg"
+          camera-orbit="20deg 80deg 3m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1.2"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🦆 Rubber Duck</div>
+          <div class="obj-desc">Classic glTF test model — the OG of 3D web</div>
+          <div class="obj-tags"><span class="obj-tag">Classic</span><span class="obj-tag">Fun</span></div>
+        </div>
+      </div>
+
+      <!-- 8. BoomBox -->
+      <div class="obj-card anim-fade-up delay-2">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BoomBox/glTF-Binary/BoomBox.glb"
+          auto-rotate rotation-per-second="16deg"
+          camera-orbit="30deg 75deg 0.04m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.7" exposure="1.3"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">📻 Boom Box</div>
+          <div class="obj-desc">Retro boombox with PBR materials and metal knobs</div>
+          <div class="obj-tags"><span class="obj-tag">Product</span><span class="obj-tag">Retro</span></div>
+        </div>
+      </div>
+
+      <!-- 9. Dragon -->
+      <div class="obj-card anim-fade-up delay-4">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DragonAttenuation/glTF-Binary/DragonAttenuation.glb"
+          auto-rotate rotation-per-second="10deg"
+          camera-orbit="15deg 80deg 0.12m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1.4"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🐉 Crystal Dragon</div>
+          <div class="obj-desc">Translucent dragon with light attenuation material</div>
+          <div class="obj-tags"><span class="obj-tag">Fantasy</span><span class="obj-tag">Advanced</span></div>
+        </div>
+      </div>
+
+      <!-- 10. Sneaker Shoe -->
+      <div class="obj-card anim-fade-up">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb"
+          auto-rotate rotation-per-second="18deg"
+          camera-orbit="35deg 78deg 0.25m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.6" exposure="1.2"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">👟 Designer Sneaker</div>
+          <div class="obj-desc">Multi-variant shoe with swappable color schemes</div>
+          <div class="obj-tags"><span class="obj-tag">Product</span><span class="obj-tag">Fashion</span></div>
+        </div>
+      </div>
+
+      <!-- 11. Antique Camera -->
+      <div class="obj-card anim-fade-up delay-2">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/AntiqueCamera/glTF-Binary/AntiqueCamera.glb"
+          auto-rotate rotation-per-second="14deg"
+          camera-orbit="25deg 75deg 0.12m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.7" exposure="1.1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">📷 Antique Camera</div>
+          <div class="obj-desc">Vintage bellows camera with brass hardware details</div>
+          <div class="obj-tags"><span class="obj-tag">Product</span><span class="obj-tag">Vintage</span></div>
+        </div>
+      </div>
+
+      <!-- 12. Corset -->
+      <div class="obj-card anim-fade-up delay-4">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Corset/glTF-Binary/Corset.glb"
+          auto-rotate rotation-per-second="12deg"
+          camera-orbit="0deg 82deg 0.06m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1.3"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">👗 Leather Corset</div>
+          <div class="obj-desc">High-detail fashion piece with PBR leather material</div>
+          <div class="obj-tags"><span class="obj-tag">Fashion</span><span class="obj-tag">Wearable</span></div>
+        </div>
+      </div>
+
+      <!-- 13. Fox -->
+      <div class="obj-card anim-fade-up">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb"
+          auto-rotate rotation-per-second="16deg"
+          camera-orbit="30deg 78deg 120m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.6" exposure="1.1"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">🦊 Fox</div>
+          <div class="obj-desc">Animated low-poly fox with walk and run cycles</div>
+          <div class="obj-tags"><span class="obj-tag">Animal</span><span class="obj-tag">Animated</span></div>
+        </div>
+      </div>
+
+      <!-- 14. Iridescence Lamp -->
+      <div class="obj-card anim-fade-up delay-2">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/IridescenceLamp/glTF-Binary/IridescenceLamp.glb"
+          auto-rotate rotation-per-second="10deg"
+          camera-orbit="20deg 80deg 0.08m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.5" exposure="1.4"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">💡 Iridescent Lamp</div>
+          <div class="obj-desc">Decorative lamp with iridescent glass shader effect</div>
+          <div class="obj-tags"><span class="obj-tag">Decor</span><span class="obj-tag">Materials</span></div>
+        </div>
+      </div>
+
+      <!-- 15. Water Bottle -->
+      <div class="obj-card anim-fade-up delay-4">
+        <model-viewer class="obj-viewer"
+          src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/WaterBottle/glTF-Binary/WaterBottle.glb"
+          auto-rotate rotation-per-second="20deg"
+          camera-orbit="10deg 82deg 0.3m"
+          camera-controls interaction-prompt="none"
+          environment-image="neutral" shadow-intensity="0.6" exposure="1.2"
+        ></model-viewer>
+        <div class="obj-glow"></div>
+        <div class="obj-info">
+          <div class="obj-name">💧 Water Bottle</div>
+          <div class="obj-desc">Product viz with glass transparency and refraction</div>
+          <div class="obj-tags"><span class="obj-tag">Product</span><span class="obj-tag">Glass</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="vehicle-stats">
+      <div class="vehicle-stat anim-fade-up">
+        <div class="vehicle-stat-icon">🎮</div>
+        <div class="vehicle-stat-number">50+</div>
+        <div class="vehicle-stat-label">3D Models</div>
+      </div>
+      <div class="vehicle-stat anim-fade-up delay-2">
+        <div class="vehicle-stat-icon">⚡</div>
+        <div class="vehicle-stat-number">60fps</div>
+        <div class="vehicle-stat-label">Real-Time</div>
+      </div>
+      <div class="vehicle-stat anim-fade-up delay-4">
+        <div class="vehicle-stat-icon">🌐</div>
+        <div class="vehicle-stat-number">WebGL</div>
+        <div class="vehicle-stat-label">Powered</div>
+      </div>
+      <div class="vehicle-stat anim-fade-up delay-6">
+        <div class="vehicle-stat-icon">📱</div>
+        <div class="vehicle-stat-number">AR</div>
+        <div class="vehicle-stat-label">Ready</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROCESS ====== -->
+  <section class="process-section">
+    <div class="process-header">
+      <div class="process-label anim-fade-up">How We Work</div>
+      <h2 class="process-title anim-clip-reveal delay-2">My Process</h2>
+    </div>
+    <div class="process-steps">
+      <!-- 3D Showcase: Timeline Connector -->
+      <div class="process-3d-connector"><div class="process-3d-line"></div></div>
+      
+      <div class="process-step anim-fade-up">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3 class="step-title">Discovery</h3>
+          <p class="step-desc">We dive deep into understanding your vision, audience, and goals. Through research and strategy sessions, we map out the entire project landscape.</p>
+        </div>
+      </div>
+      <div class="process-step anim-fade-up delay-2">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3 class="step-title">Design</h3>
+          <p class="step-desc">Our creative team crafts wireframes, prototypes, and high-fidelity designs. Every pixel is purposeful, every interaction is intentional.</p>
+        </div>
+      </div>
+      <div class="process-step anim-fade-up delay-4">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3 class="step-title">Develop</h3>
+          <p class="step-desc">We bring designs to life with clean, performant code. Agile sprints keep progress visible and ensure quality at every milestone.</p>
+        </div>
+      </div>
+      <div class="process-step anim-fade-up delay-6">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3 class="step-title">Deploy & Evolve</h3>
+          <p class="step-desc">Launch is just the beginning. We handle deployment, monitor performance, and continuously iterate to keep your product ahead of the curve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GRADIENT TEXT SECTION ====== -->
+  <section class="scramble-section">
+    <h2 class="scramble-title anim-fade-up">
+      <span class="gradient-text">Ready to create something remarkable?</span>
+    </h2>
+    <p class="scramble-desc anim-blur-in delay-3">Bringing ideas to life through stunning 3D design, immersive visuals, and pixel-perfect digital artistry. Let's build something extraordinary together.</p>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="testimonials-section">
+    <div class="testimonials-label anim-fade-up">What Clients Say</div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card anim-rotate-in">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Henok Birhanu transformed our entire digital presence. Their attention to detail and creative vision exceeded every expectation we had.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div class="author-info">
+            <div class="author-name">Alex Rivera</div>
+            <div class="author-role">CEO, Avalanche Gaming</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim-rotate-in delay-2">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The team delivered a Web3 experience that our users absolutely love. Fast, beautiful, and technically brilliant. Would work with them again in a heartbeat.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div class="author-info">
+            <div class="author-name">Sarah Chen</div>
+            <div class="author-role">Product Lead, Guild of Guardians</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim-rotate-in delay-4">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">From concept to launch, Henok Birhanu brought a level of craft and polish that set a new standard for our brand. They're not just developers — they're creators.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div class="author-info">
+            <div class="author-name">Marcus Webb</div>
+            <div class="author-role">Founder, Shrapnel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ====== MARQUEE CLIENTS ====== -->
+  <section class="clients-section">
+    <div class="clients-label">Trusted By Industry Leaders</div>
+    <div class="marquee-track">
+      <span class="client-logo">Avalanche</span>
+      <span class="client-logo">Immutable</span>
+      <span class="client-logo">Shrapnel</span>
+      <span class="client-logo">Radon Network</span>
+      <span class="client-logo">Guild of Guardians</span>
+      <span class="client-logo">Ethereum</span>
+      <span class="client-logo">Polygon</span>
+      <span class="client-logo">Solana</span>
+      <span class="client-logo">Ubisoft</span>
+      <span class="client-logo">Epic Games</span>
+      <span class="client-logo">Avalanche</span>
+      <span class="client-logo">Immutable</span>
+      <span class="client-logo">Shrapnel</span>
+      <span class="client-logo">Radon Network</span>
+      <span class="client-logo">Guild of Guardians</span>
+      <span class="client-logo">Ethereum</span>
+      <span class="client-logo">Polygon</span>
+      <span class="client-logo">Solana</span>
+      <span class="client-logo">Ubisoft</span>
+      <span class="client-logo">Epic Games</span>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section class="contact-section" id="contact">
+    <div class="contact-label anim-fade-up">Get In Touch</div>
+    <!-- 3D Attack Helicopter -->
+    <div class="contact-helicopter-wrapper">
+      <div class="helicopter-glow"></div>
+      <model-viewer
+        id="contactHelicopter"
+        src="assets/3d-objects/police_car.glb"
+        alt="Police Car — Contact Section 3D Model"
+        auto-rotate
+        rotation-per-second="8deg"
+        camera-controls
+        camera-orbit="30deg 75deg auto"
+        field-of-view="40deg"
+        shadow-intensity="1.5"
+        shadow-softness="0.8"
+        environment-image="neutral"
+        exposure="1.3"
+        interaction-prompt="none"
+        loading="lazy"
+        style="width:100%;height:100%;background:transparent;"
+      ></model-viewer>
+    </div>
+    <h2 class="contact-title anim-clip-reveal delay-2">Let's work<br>together</h2>
+    <p class="contact-desc anim-blur-in delay-4">Have a project in mind? We'd love to hear about it. Drop us a message and let's start crafting your next digital masterpiece.</p>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <input type="text"  class="form-input anim-fade-up delay-6"  id="cf-name"    placeholder="Your name"    required />
+        <input type="email" class="form-input anim-fade-up delay-7"  id="cf-email"   placeholder="Your email"   required />
+      </div>
+      <input  type="text"   class="form-input anim-fade-up delay-8"  id="cf-project" placeholder="Project type (e.g. Game, Website, Web3)" />
+      <textarea             class="form-input anim-fade-up delay-9"  id="cf-message" placeholder="Tell us about your project..." required></textarea>
+
+      <!-- Status message -->
+      <div class="cf-status" id="cfStatus"></div>
+
+      <button type="submit" class="submit-btn magnetic-btn anim-fade-up delay-10" id="cfSubmitBtn">
+        Send Message →
+      </button>
+    </form>
+  </section>
+
+  <!-- ====== EMAILJS ====== -->
+  <!--
+  ┌──────────────────────────────────────────────────────────────────┐
+  │  HOW TO ACTIVATE EMAIL SENDING (one-time setup, ~5 minutes)     │
+  │                                                                  │
+  │  1. Go to https://www.emailjs.com and create a free account      │
+  │  2. Add a service → choose Gmail → connect allmyjobs321@gmail.com│
+  │     → copy the Service ID (e.g. "service_abc123")                │
+  │  3. Create an Email Template with these variables:               │
+  │       {{from_name}}  {{from_email}}  {{project}}  {{message}}    │
+  │     Set "To email" = allmyjobs321@gmail.com                      │
+  │     → copy the Template ID (e.g. "template_xyz789")              │
+  │  4. Go to Account → copy your Public Key                         │
+  │  5. Replace the three XXXXXXX placeholders below                 │
+  └──────────────────────────────────────────────────────────────────┘
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+  (function() {
+    // ── FILL THESE IN AFTER EMAILJS SETUP ──
+    var EMAILJS_PUBLIC_KEY  = 'QRHXlpXlTIQarPUUk;    // from Account → API Keys
+    var EMAILJS_SERVICE_ID  = 'service_bl2cv3m';    // from Email Services
+    var EMAILJS_TEMPLATE_ID = 'template_f7pyn9d';   // from Email Templates
+    // ────────────────────────────────────────
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    var form      = document.getElementById('contactForm');
+    var btn       = document.getElementById('cfSubmitBtn');
+    var status    = document.getElementById('cfStatus');
+
+    function setStatus(msg, type) {
+      status.textContent = msg;
+      status.className   = 'cf-status cf-status--' + type;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var name    = document.getElementById('cf-name').value.trim();
+      var email   = document.getElementById('cf-email').value.trim();
+      var project = document.getElementById('cf-project').value.trim();
+      var message = document.getElementById('cf-message').value.trim();
+
+      if (!name || !email || !message) {
+        setStatus('Please fill in your name, email and message.', 'error');
+        return;
+      }
+
+      btn.disabled     = true;
+      btn.textContent  = 'Sending…';
+      setStatus('', '');
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  name,
+        from_email: email,
+        project:    project || 'Not specified',
+        message:    message,
+        to_email:   'allmyjobs321@gmail.com'
+      }).then(function() {
+        btn.textContent  = '✓ Message Sent!';
+        btn.style.background = 'rgba(200,230,0,0.1)';
+        btn.style.color      = 'var(--neon)';
+        btn.style.borderColor = 'var(--neon)';
+        setStatus('Your message is on its way! I\'ll get back to you soon.', 'success');
+        form.reset();
+        setTimeout(function() {
+          btn.disabled    = false;
+          btn.textContent = 'Send Message →';
+          btn.style.background = '';
+          btn.style.color      = '';
+          btn.style.borderColor = '';
+        }, 5000);
+      }, function(err) {
+        btn.disabled    = false;
+        btn.textContent = 'Send Message →';
+        setStatus('Oops — something went wrong. Please try again or email directly: allmyjobs321@gmail.com', 'error');
+        console.error('EmailJS error:', err);
+      });
+    });
+  })();
+  </script>
+
+  <!-- ====== FULL FOOTER ====== -->
+  <footer class="footer-full">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><svg class="footer-logo-icon" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ftLogoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f5a0"/>
+              <stop offset="50%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+            <linearGradient id="ftLogoGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00f5a0"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+            <filter id="ftLogoGlow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#ftLogoGlow)">
+            <path d="M70 30 C60 28, 52 35, 55 50 L55 85 C55 85, 30 95, 30 120 C30 148, 55 155, 70 140 C80 130, 72 115, 60 110 L55 108"
+                  stroke="url(#ftLogoGrad1)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M130 30 C140 28, 148 35, 145 50 L145 85 C145 85, 170 95, 170 120 C170 148, 145 155, 130 140 C120 130, 128 115, 140 110 L145 108"
+                  stroke="url(#ftLogoGrad1)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="100" cy="95" rx="72" ry="22" stroke="url(#ftLogoGrad2)" stroke-width="5" fill="none"/>
+          </g>
+          <circle cx="55" cy="95" r="3" fill="#00f5a0"/>
+          <circle cx="145" cy="95" r="3" fill="#00f5a0"/>
+        </svg> Henok Birhanu</div>
+        <p class="footer-tagline">3D Designer & Digital Artist — crafting immersive, high-end visual experiences that push creative boundaries.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Work</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">Game Design</a></li>
+          <li><a href="#">UX/UI Design</a></li>
+          <li><a href="#">Web3 & Blockchain</a></li>
+          <li><a href="#">3D & Animation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Dribbble</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Henok Birhanu. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#" class="social-link">𝕏</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">▶</a>
+        <a href="#" class="social-link">◉</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ====== SERVICE RENDER POPUP ====== -->
+  <div class="service-render-overlay" id="serviceRenderOverlay">
+    <div class="service-render-popup">
+      <div class="service-render-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="service-render-title" id="serviceRenderTitle">3D Render</span>
+          <span class="service-render-badge" id="serviceRenderBadge">RENDER</span>
+        </div>
+        <div class="service-render-close" id="serviceRenderClose">✕</div>
+      </div>
+      <div class="service-render-canvas-wrap">
+        <canvas id="serviceRenderCanvas"></canvas>
+      </div>
+      <div class="service-render-footer" id="serviceRenderFooter">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="assets/data/works-config.js"></script>
+  <script src="js/works-showcase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pc-and-services.js"></script>
+
+
+  <!-- ====== HERO ORBIT SKILL SWITCHER — FULL SCREEN ====== -->
+  <script>
+    (function() {
+      var modelData = {
+        '3D': {
+          src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
+          orbit: '30deg 75deg 2.5m',
+          title: '3D Design & Modeling',
+          desc: 'High-fidelity 3D character modeling, sculpting & rendering — bringing concepts to life in three dimensions.'
+        },
+        'Web3': {
+          src: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
+          orbit: '25deg 78deg 2m',
+          title: 'Web3 & Blockchain',
+          desc: 'Decentralized experiences, NFT design & interactive metaverse assets built for the next web.'
+        },
+        'UX': {
+          src: 'https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb',
+          orbit: '20deg 80deg 2m',
+          title: 'UX / UI Design',
+          desc: 'Human-centered interfaces & motion design — intuitive journeys from wireframe to polished product.'
+        },
+        'Game': {
+          src: 'https://modelviewer.dev/shared-assets/models/Horse.glb',
+          orbit: '30deg 75deg 2.5m',
+          title: 'Game Art & Environments',
+          desc: 'Real-time game assets, environments & character design optimized for modern game engines.'
+        },
+        'AI': {
+          src: 'https://modelviewer.dev/shared-assets/models/RobotExpressive.glb',
+          orbit: '15deg 80deg 3m',
+          title: 'AI-Driven Experiences',
+          desc: 'Generative visuals, AI-assisted 3D creation & interactive intelligent interfaces for tomorrow's products.'
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        var popup      = document.getElementById('heroSkillPopup');
+        var viewer     = document.getElementById('heroSkillModelViewer');
+        var closeBtn   = document.getElementById('heroSkillPopupClose');
+        var tagEl      = document.getElementById('heroSkillPopupTag');
+        var titleEl    = document.getElementById('heroSkillPopupTitle');
+        var descEl     = document.getElementById('heroSkillPopupDesc');
+        var orbitRing  = document.getElementById('heroOrbitRing');
+        var orbitItems = document.querySelectorAll('.hero-orbit-item[data-skill]');
+        var active     = null;
+
+        if (!popup || !viewer) return;
+
+        function openPopup(skill) {
+          var data = modelData[skill];
+          if (!data) return;
+          active = skill;
+          orbitItems.forEach(function(el) {
+            el.classList.toggle('hero-orbit-item--active', el.getAttribute('data-skill') === skill);
+          });
+          tagEl.textContent   = skill;
+          titleEl.textContent = data.title;
+          descEl.textContent  = data.desc;
+          if (orbitRing) orbitRing.style.animationPlayState = 'paused';
+          orbitItems.forEach(function(el) { el.style.animationPlayState = 'paused'; });
+
+          // Set src before showing so model starts fetching immediately
+          viewer.setAttribute('camera-orbit', data.orbit);
+          viewer.setAttribute('src', data.src);
+
+          // Reveal popup
+          popup.classList.add('hero-skill-popup--open');
+          document.body.style.overflow = 'hidden';
+
+          // Force WebGL canvas resize once transition settles
+          function onEnd() { popup.removeEventListener('transitionend', onEnd); window.dispatchEvent(new Event('resize')); }
+          popup.addEventListener('transitionend', onEnd);
+          setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 500);
+        }
+
+        function closePopup() {
+          popup.classList.remove('hero-skill-popup--open');
+          orbitItems.forEach(function(el) { el.classList.remove('hero-orbit-item--active'); });
+          document.body.style.overflow = '';
+          if (orbitRing) orbitRing.style.animationPlayState = '';
+          orbitItems.forEach(function(el) { el.style.animationPlayState = ''; });
+          setTimeout(function() {
+            if (!popup.classList.contains('hero-skill-popup--open')) viewer.removeAttribute('src');
+          }, 500);
+          active = null;
+        }
+
+        orbitItems.forEach(function(item) {
+          item.style.cursor = 'pointer';
+          item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var skill = item.getAttribute('data-skill');
+            if (active === skill) { closePopup(); } else { openPopup(skill); }
+          });
+        });
+
+        closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closePopup(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && active) closePopup(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Henok Birhanu — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/portfolio.css"/>
+</head>
+<body class="portfolio-page">
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition-overlay active">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="pf-nav">
+    <a href="index.html" class="pf-nav-brand">Henok Birhanu</a>
+    <div class="pf-nav-links">
+      <a href="index.html">Home</a>
+      <a href="#" class="active">Portfolio</a>
+      <a href="demo.html">Demo</a>
+    </div>
+    <a href="index.html" class="pf-back-btn" style="font-size:.75rem;padding:8px 16px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pf-hero">
+    <div class="pf-hero-bg">
+      <canvas id="heroParticles"></canvas>
+    </div>
+    <div class="pf-hero-content">
+      <div class="pf-hero-label">
+        <span class="dot"></span>
+        Portfolio Showcase
+      </div>
+      <h1>Crafting <span class="gradient">Digital Worlds</span><br/>One Pixel at a Time</h1>
+      <p>From hyper-realistic architectural visualization to stylized character sculpting and cinematic animation — explore 30 projects spanning the full spectrum of 3D creation.</p>
+      <div class="pf-hero-stats">
+        <div class="pf-hero-stat">
+          <div class="number">30</div>
+          <div class="label">Projects</div>
+        </div>
+        <div class="pf-hero-stat">
+          <div class="number">4</div>
+          <div class="label">Disciplines</div>
+        </div>
+        <div class="pf-hero-stat">
+          <div class="number">8+</div>
+          <div class="label">Tools Mastered</div>
+        </div>
+        <div class="pf-hero-stat">
+          <div class="number">150+</div>
+          <div class="label">Weeks of Work</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="pf-filters">
+    <button class="pf-filter-btn active" data-cat="all"><span class="emoji">&#x2728;</span> All</button>
+    <button class="pf-filter-btn" data-cat="arch"><span class="emoji">&#x1F3D7;</span> Architecture</button>
+    <button class="pf-filter-btn" data-cat="char"><span class="emoji">&#x1F464;</span> Characters</button>
+    <button class="pf-filter-btn" data-cat="anim"><span class="emoji">&#x1F3AC;</span> Animation</button>
+    <button class="pf-filter-btn" data-cat="env"><span class="emoji">&#x1F30D;</span> Environments</button>
+    <span class="pf-filter-count">30 projects</span>
+  </div>
+
+  <!-- Bento Grid -->
+  <div class="pf-bento">
+    
+      <div class="pf-card hero-card pf-reveal" data-id="1" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 01</div>
+            <div class="pf-card-title">Meridian Tower</div>
+            <div class="pf-card-desc">48-story hyper-realistic mixed-use tower.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="2" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 02</div>
+            <div class="pf-card-title">The Fold House</div>
+            <div class="pf-card-desc">Parametric folding-roof residence.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="3" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 03</div>
+            <div class="pf-card-title">Souk Revival</div>
+            <div class="pf-card-desc">Moroccan marketplace restoration.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="4" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 04</div>
+            <div class="pf-card-title">Cloudline Station</div>
+            <div class="pf-card-desc">Futuristic train station.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="5" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 05</div>
+            <div class="pf-card-title">Vertical Farm 2040</div>
+            <div class="pf-card-desc">30-story hydroponic farm tower.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">Houdini</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="6" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 06</div>
+            <div class="pf-card-title">The Glass Sermon</div>
+            <div class="pf-card-desc">Chapel with parametric stained glass.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card hero-card pf-reveal" data-id="7" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 07</div>
+            <div class="pf-card-title">Neon District</div>
+            <div class="pf-card-desc">12-block cyberpunk city district.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">UE5</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="8" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 08</div>
+            <div class="pf-card-title">Timber Core</div>
+            <div class="pf-card-desc">Mass timber CLT office building.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="9" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 09</div>
+            <div class="pf-card-title">Desert Mirage Hotel</div>
+            <div class="pf-card-desc">Luxury desert resort.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="10" data-cat="arch">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge arch">Architecture</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 10</div>
+            <div class="pf-card-title">The Archive</div>
+            <div class="pf-card-desc">Library/museum cultural center.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Revit</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card hero-card pf-reveal" data-id="11" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 11</div>
+            <div class="pf-card-title">Commander Zara</div>
+            <div class="pf-card-desc">Sci-fi hero with hard-surface armor.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">ZBrush</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="12" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 12</div>
+            <div class="pf-card-title">The Merchant</div>
+            <div class="pf-card-desc">Medieval trader, 200+ wrinkle details.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">ZBrush</span><span class="pf-card-tag">Substance</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="13" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 13</div>
+            <div class="pf-card-title">Mecha Unit-7</div>
+            <div class="pf-card-desc">Transforming 4m combat mech.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="14" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 14</div>
+            <div class="pf-card-title">Elder Spirit</div>
+            <div class="pf-card-desc">Ghibli-inspired forest guardian.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">ZBrush</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="15" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 15</div>
+            <div class="pf-card-title">The Athlete</div>
+            <div class="pf-card-desc">Photorealistic sports figure.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">ZBrush</span><span class="pf-card-tag">MetaHuman</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card micro-card pf-reveal" data-id="16" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 16</div>
+            <div class="pf-card-title">Pixel Knight</div>
+            <div class="pf-card-desc">500-triangle low-poly character.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="17" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 17</div>
+            <div class="pf-card-title">The Twins</div>
+            <div class="pf-card-desc">Horror concept with SSS skin.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">ZBrush</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="18" data-cat="char">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge char">Character</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 18</div>
+            <div class="pf-card-title">Nara Street Samurai</div>
+            <div class="pf-card-desc">Full character pipeline.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Full Pipeline</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card hero-card pf-reveal" data-id="19" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 19</div>
+            <div class="pf-card-title">Awakening</div>
+            <div class="pf-card-desc">60s cinematic short film.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">AE</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="20" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 20</div>
+            <div class="pf-card-title">The Mechanism</div>
+            <div class="pf-card-desc">500-gear clockwork assembly.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="21" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 21</div>
+            <div class="pf-card-title">Parkour Flow</div>
+            <div class="pf-card-desc">Fluid parkour animation.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">Mixamo</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="22" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 22</div>
+            <div class="pf-card-title">Chronos Watch</div>
+            <div class="pf-card-desc">Luxury watch commercial.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">AE</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="23" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 23</div>
+            <div class="pf-card-title">Destruction Test</div>
+            <div class="pf-card-desc">Building demolition physics.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="24" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 24</div>
+            <div class="pf-card-title">Growth</div>
+            <div class="pf-card-desc">L-system tree growth.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Houdini</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="25" data-cat="anim">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge anim">Animation</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 25</div>
+            <div class="pf-card-title">The Chase</div>
+            <div class="pf-card-desc">Rain-soaked vehicle chase.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card hero-card pf-reveal" data-id="26" data-cat="env">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge env">Environment</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 26</div>
+            <div class="pf-card-title">Forgotten Temple</div>
+            <div class="pf-card-desc">Jungle temple with Nanite + Lumen.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">UE5</span><span class="pf-card-tag">Quixel</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="27" data-cat="env">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge env">Environment</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 27</div>
+            <div class="pf-card-title">Martian Colony</div>
+            <div class="pf-card-desc">Red planet settlement.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span><span class="pf-card-tag">UE5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card feat-card pf-reveal" data-id="28" data-cat="env">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge env">Environment</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 28</div>
+            <div class="pf-card-title">Infinite Library</div>
+            <div class="pf-card-desc">Escher-inspired impossible library.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="29" data-cat="env">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge env">Environment</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 29</div>
+            <div class="pf-card-title">Storm Coast</div>
+            <div class="pf-card-desc">4km2 coastal landscape.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">UE5</span><span class="pf-card-tag">World Machine</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-card std-card pf-reveal" data-id="30" data-cat="env">
+        <div class="pf-card-inner">
+          <div class="pf-card-canvas"><canvas></canvas></div>
+          <span class="pf-card-badge env">Environment</span>
+          <div class="pf-card-content">
+            <div class="pf-card-number">Project 30</div>
+            <div class="pf-card-title">Blade Market</div>
+            <div class="pf-card-desc">Cyberpunk night market, 400+ props.</div>
+            <div class="pf-card-tags"><span class="pf-card-tag">UE5</span><span class="pf-card-tag">Blender</span></div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="pf-modal-overlay" id="projectModal">
+    <div class="pf-modal">
+      <div class="pf-modal-header">
+        <canvas id="modalCanvas"></canvas>
+        <button class="pf-modal-close">&times;</button>
+      </div>
+      <div class="pf-modal-body">
+        <div class="pf-modal-title">Project Title</div>
+        <div class="pf-modal-subtitle">Category</div>
+        <div class="pf-modal-text">Description</div>
+        <div class="pf-modal-meta">
+          <div class="pf-modal-meta-item">
+            <span class="pf-modal-meta-label">Tools</span>
+            <span class="pf-modal-meta-value">—</span>
+          </div>
+          <div class="pf-modal-meta-item">
+            <span class="pf-modal-meta-label">Complexity</span>
+            <span class="pf-modal-meta-value">—</span>
+          </div>
+          <div class="pf-modal-meta-item">
+            <span class="pf-modal-meta-label">Duration</span>
+            <span class="pf-modal-meta-value">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pf-footer">
+    <a href="index.html" class="pf-back-btn" style="margin-bottom:24px;display:inline-flex;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Portfolio Home
+    </a>
+    <p>&copy; 2026 Henok Birhanu. All rights reserved.</p>
+  </footer>
+
+  <script src="js/portfolio.js"></script>
+</body>
+</html>

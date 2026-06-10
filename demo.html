@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henok Birhanu — Demo Experience</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css" />
+  <link rel="stylesheet" href="css/demo.css" />
+</head>
+<body class="demo-body">
+
+  <!-- ====== PAGE TRANSITION ====== -->
+  <div class="page-transition">
+    <div class="transition-logo"></div>
+  </div>
+
+  <!-- ====== FLOATING ORBS ====== -->
+  <div class="floating-orb"></div>
+  <div class="floating-orb"></div>
+  <div class="floating-orb"></div>
+
+  <!-- ====== CURSOR GLOW ====== -->
+  <div class="cursor-glow"></div>
+
+  <!-- ====== SCROLL PROGRESS ====== -->
+  <div class="scroll-progress"></div>
+
+  <!-- ====== BACK BUTTON ====== -->
+  <button class="back-btn" id="backBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Back to About
+  </button>
+
+  <!-- ====== NAV DOTS ====== -->
+  <div class="nav-dots">
+    <div class="nav-dot active" data-target="#demoHero" data-label="Home"></div>
+    <div class="nav-dot" data-target="#processSection" data-label="Process"></div>
+    <div class="nav-dot" data-target="#showcaseSection" data-label="3D Showcase"></div>
+    <div class="nav-dot" data-target="#gallerySection" data-label="Gallery"></div>
+    <div class="nav-dot" data-target="#techSection" data-label="Tech Stack"></div>
+    <div class="nav-dot" data-target="#demoCTA" data-label="Connect"></div>
+  </div>
+
+  <!-- ====================================================
+       SECTION 1 — HERO
+       ==================================================== -->
+  <section class="demo-hero" id="demoHero" data-section>
+    <div class="demo-hero-canvas" id="heroCanvas"></div>
+    <div class="demo-hero-content">
+      <div class="demo-hero-badge"><span class="pulse-dot"></span> Interactive Demo</div>
+      <h1>Where Design Meets Dimension</h1>
+      <p>Explore our creative process — from concept sketches to fully realized 3D environments and interactive digital experiences.</p>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 2 — PROCESS (Concept → Design → Development)
+       ==================================================== -->
+  <section class="demo-section" id="processSection" data-section>
+    <div class="section-label reveal">Our Workflow</div>
+    <h2 class="section-title reveal">Concept → Design → Build</h2>
+    <p class="section-desc reveal">Every project follows our proven three-phase process, ensuring pixel-perfect results from ideation through deployment.</p>
+
+    <div class="process-grid">
+      <!-- Card 1 — Concept -->
+      <div class="process-card reveal" style="transition-delay: 0.1s">
+        <div class="process-step">01</div>
+        <canvas class="process-icon-canvas" id="processCanvas1"></canvas>
+        <h3>Concept & Research</h3>
+        <p>We explore ideas, study references, and map the creative vision. Wireframes, mood boards, and architecture planning come to life.</p>
+      </div>
+      <!-- Card 2 — Design -->
+      <div class="process-card reveal" style="transition-delay: 0.25s">
+        <div class="process-step">02</div>
+        <canvas class="process-icon-canvas" id="processCanvas2"></canvas>
+        <h3>Design & Prototype</h3>
+        <p>High-fidelity designs take shape with precise layouts, component systems, and interactive prototypes that feel real.</p>
+      </div>
+      <!-- Card 3 — Development -->
+      <div class="process-card reveal" style="transition-delay: 0.4s">
+        <div class="process-step">03</div>
+        <canvas class="process-icon-canvas" id="processCanvas3"></canvas>
+        <h3>Build & Deploy</h3>
+        <p>Clean code, smooth animations, and performance optimization bring the design to production-ready reality.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 3 — 3D SHOWCASE
+       ==================================================== -->
+  <section class="demo-section" id="showcaseSection" data-section>
+    <div class="showcase-area">
+      <div class="showcase-canvas-wrap reveal-left">
+        <div id="showcaseCanvas" style="width:100%;aspect-ratio:1;"></div>
+        <div class="canvas-label">🖱 Drag to rotate</div>
+      </div>
+      <div class="showcase-info reveal-right">
+        <div class="section-label">3D Showcase</div>
+        <h3>Interactive Architectural Visualization</h3>
+        <p>Experience our 3D modeling capabilities in real-time. This interactive scene demonstrates glass materials, dynamic lighting, shadow mapping, and environmental details — all rendered live in your browser.</p>
+        <div class="showcase-tags">
+          <span class="showcase-tag">Three.js</span>
+          <span class="showcase-tag">WebGL</span>
+          <span class="showcase-tag">PBR Materials</span>
+          <span class="showcase-tag">Real-time Shadows</span>
+          <span class="showcase-tag">Interactive</span>
+        </div>
+        <div class="showcase-stats">
+          <div class="showcase-stat">
+            <div class="stat-num">60</div>
+            <div class="stat-label">FPS Target</div>
+          </div>
+          <div class="showcase-stat">
+            <div class="stat-num">< 2s</div>
+            <div class="stat-label">Load Time</div>
+          </div>
+          <div class="showcase-stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Responsive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 4 — GALLERY
+       ==================================================== -->
+  <section class="demo-section" id="gallerySection" data-section>
+    <div class="section-label reveal">Our Work</div>
+    <h2 class="section-title reveal">Design Gallery</h2>
+    <p class="section-desc reveal">A curated collection of architectural renders and design concepts showcasing our range and versatility.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.05s">
+        <canvas id="galleryCanvas1"></canvas>
+        <div class="gallery-overlay"><div><h4>Modern Villa</h4><p>Residential • Night render</p></div></div>
+      </div>
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.15s">
+        <canvas id="galleryCanvas2"></canvas>
+        <div class="gallery-overlay"><div><h4>Glass Skyscraper</h4><p>Commercial • Urban design</p></div></div>
+      </div>
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.25s">
+        <canvas id="galleryCanvas3"></canvas>
+        <div class="gallery-overlay"><div><h4>Sunset Valley</h4><p>Landscape • Environment art</p></div></div>
+      </div>
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.1s">
+        <canvas id="galleryCanvas4"></canvas>
+        <div class="gallery-overlay"><div><h4>Luxury Interior</h4><p>Interior • Minimal concept</p></div></div>
+      </div>
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.2s">
+        <canvas id="galleryCanvas5"></canvas>
+        <div class="gallery-overlay"><div><h4>Suspension Bridge</h4><p>Infrastructure • Night scene</p></div></div>
+      </div>
+      <div class="gallery-item reveal-scale" style="transition-delay: 0.3s">
+        <canvas id="galleryCanvas6"></canvas>
+        <div class="gallery-overlay"><div><h4>Curved Museum</h4><p>Public space • Conceptual</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 5 — TECH STACK
+       ==================================================== -->
+  <section class="demo-section" id="techSection" data-section>
+    <div class="section-label reveal">Tools We Use</div>
+    <h2 class="section-title reveal">Technology Stack</h2>
+    <p class="section-desc reveal">We leverage cutting-edge technologies to deliver immersive digital experiences.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal" style="transition-delay: 0.05s">
+        <div class="tech-icon" style="background:rgba(138,92,246,0.15)">🎨</div>
+        <h4>Three.js</h4>
+        <p>Real-time 3D graphics, PBR materials, and interactive scenes rendered in the browser.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.12s">
+        <div class="tech-icon" style="background:rgba(6,214,160,0.15)">⚡</div>
+        <h4>WebGL / GLSL</h4>
+        <p>Custom shaders and GPU-accelerated rendering for stunning visual effects.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.19s">
+        <div class="tech-icon" style="background:rgba(247,37,133,0.15)">🎮</div>
+        <h4>Unreal Engine</h4>
+        <p>High-fidelity game environments, cinematics, and architectural walkthroughs.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.26s">
+        <div class="tech-icon" style="background:rgba(255,209,102,0.15)">🖥️</div>
+        <h4>Blender</h4>
+        <p>3D modeling, sculpting, rigging, and animation for production-ready assets.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.1s">
+        <div class="tech-icon" style="background:rgba(138,92,246,0.15)">🔗</div>
+        <h4>Blockchain</h4>
+        <p>Smart contracts, NFT minting, and decentralized application architecture.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.17s">
+        <div class="tech-icon" style="background:rgba(6,214,160,0.15)">📐</div>
+        <h4>Figma</h4>
+        <p>Collaborative UI/UX design, prototyping, and design system management.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.24s">
+        <div class="tech-icon" style="background:rgba(247,37,133,0.15)">🚀</div>
+        <h4>React / Next.js</h4>
+        <p>Server-rendered web applications with seamless interactivity and performance.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay: 0.31s">
+        <div class="tech-icon" style="background:rgba(255,209,102,0.15)">🌐</div>
+        <h4>Web3.js</h4>
+        <p>Ethereum interaction, wallet integration, and decentralized identity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 6 — CTA
+       ==================================================== -->
+  <section class="demo-cta" id="demoCTA" data-section>
+    <h2 class="reveal">Ready to Build Something Extraordinary?</h2>
+    <p class="reveal">Let's transform your vision into an immersive digital reality.</p>
+    <button class="cta-button reveal" onclick="document.getElementById('backBtn').click()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Portfolio
+    </button>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <div class="demo-footer">
+    <p>© 2026 Henok Birhanu — All rights reserved</p>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/demo.js"></script>
+
+</body>
+</html>
